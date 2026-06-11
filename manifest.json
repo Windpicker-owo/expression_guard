@@ -1,0 +1,38 @@
+{
+  "name": "expression_guard",
+  "display_name": "表达方式防重复守卫",
+  "version": "1.0.0",
+  "description": "基于传统 NLP 算法（词级 LCS + 模板归纳 + 频率统计）自动提取 bot 回复中的重复句式模板，并在检测到过度使用时拦截消息，同时注入反重复提示引导模型使用更多样的表达方式。",
+  "author": "MoFox Team",
+  "dependencies": {
+    "plugins": [],
+    "components": []
+  },
+  "categories": [
+    "chat"
+  ],
+  "tags": [
+    "NLP",
+    "文本处理",
+    "聊天助手",
+    "内容质量"
+  ],
+  "include": [
+    {
+      "component_type": "event_handler",
+      "component_name": "expression_guard_sent_handler",
+      "dependencies": [],
+      "enabled": true
+    },
+    {
+      "component_type": "event_handler",
+      "component_name": "expression_guard_prompt_injector",
+      "dependencies": [],
+      "enabled": true
+    }
+  ],
+  "entry_point": "plugin.py",
+  "min_core_version": "1.0.0",
+  "python_dependencies": ["jieba"],
+  "dependencies_required": true
+}
